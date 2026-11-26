@@ -8,8 +8,7 @@ const d = (s) => [...atob(s)].reverse().join("");
 const CORES = {
   1: { u: "MXYvbW9jLmlhbmVwby5pcGEvLzpzcHR0aA==", m: ["YW51bC02LXRwZw=="], secret: "CORE_KEY_1" },
   2: { u: "aWFuZXBvL2F0ZWIxdi9tb2Muc2lwYWVsZ29vZy5lZ2F1Z25hbGV2aXRhcmVuZWcvLzpzcHR0aA==", m: ["ZXRpbC1oc2FsZi01LjMtaW5pbWVn", "aHNhbGYtOC4zLWluaW1lZw==", "aHNhbGYtNi4zLWluaW1lZw==", "ZXRpbC1oc2FsZi0xLjMtaW5pbWVn"], secret: "CORE_KEY_2" },
-  3: { u: "MXYvaWEueC5pcGEvLzpzcHR0aA==", m: ["dHNhZi00LWtvcmc=", "NC1rb3Jn", "aW5pbS0zLWtvcmc="], secret: "CORE_KEY_3" },
-  4: { u: "MXYvaWFuZXBvL21vYy5xb3JnLmlwYS8vOnNwdHRo", m: ["YjAyMS1zc28tdHBnL2lhbmVwbw==", "YjAyLXNzby10cGcvaWFuZXBv", "YjcyLTguM25ld3EvbmV3cQ=="], secret: "CORE_KEY_4" },
+  3: { u: "MXYvaWFuZXBvL21vYy5xb3JnLmlwYS8vOnNwdHRo", m: ["YjAyMS1zc28tdHBnL2lhbmVwbw==", "YjAyLXNzby10cGcvaWFuZXBv", "YjcyLTguM25ld3EvbmV3cQ=="], secret: "CORE_KEY_3" },
 };
 const MAX_BODY_BYTES = 6 * 1024 * 1024; // с запасом под фото товара
 const MAX_MESSAGES = 60;
@@ -50,7 +49,7 @@ export default {
     if (!Array.isArray(messages) || !messages.length || messages.length > MAX_MESSAGES || !messages.every(okMsg)) return fail(400, "bad_messages", headers);
 
     // Порядок режимов: MODES="2,1,3" - первый основной, остальные запасные (только те, у кого есть ключ).
-    const order = String(env.MODES || "1,2,3,4").split(",").map((s) => s.trim()).filter((n) => CORES[n] && env[CORES[n].secret]);
+    const order = String(env.MODES || "1,2,3").split(",").map((s) => s.trim()).filter((n) => CORES[n] && env[CORES[n].secret]);
     if (!order.length) return fail(503, "not_configured", headers);
 
     let upstream = null;

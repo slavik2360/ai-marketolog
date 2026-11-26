@@ -1,4 +1,4 @@
-// Ядро: единый интерфейс генерации поверх четырёх режимов. Пользователь видит только "Режим 1..4"
+// Ядро: единый интерфейс генерации поверх трёх режимов. Пользователь видит только "Режим 1..3"
 // и "ключ активации". Служебные адреса закодированы, ответы проходят фильтр самоописания,
 // ошибки переводятся в нейтральные сообщения, при сбое запрос сам уходит на следующий режим.
 (function () {
@@ -14,14 +14,13 @@
       m: ["ZXRpbC1oc2FsZi01LjMtaW5pbWVn", "aHNhbGYtOC4zLWluaW1lZw==", "aHNhbGYtNi4zLWluaW1lZw==", "ZXRpbC1oc2FsZi0xLjMtaW5pbWVn"],
       vision: true,
     },
-    3: { u: "MXYvaWEueC5pcGEvLzpzcHR0aA==", m: ["dHNhZi00LWtvcmc=", "NC1rb3Jn", "aW5pbS0zLWtvcmc="], vision: true },
-    4: { u: "MXYvaWFuZXBvL21vYy5xb3JnLmlwYS8vOnNwdHRo", m: ["YjAyMS1zc28tdHBnL2lhbmVwbw==", "YjAyLXNzby10cGcvaWFuZXBv", "YjcyLTguM25ld3EvbmV3cQ=="], vision: false },
+    3: { u: "MXYvaWFuZXBvL21vYy5xb3JnLmlwYS8vOnNwdHRo", m: ["YjAyMS1zc28tdHBnL2lhbmVwbw==", "YjAyLXNzby10cGcvaWFuZXBv", "YjcyLTguM25ld3EvbmV3cQ=="], vision: false },
   };
-  const MODES = [1, 2, 3, 4];
+  const MODES = [1, 2, 3];
   MK.MODES = MODES;
 
   // ---------- Настройки и ключи ----------
-  const DEFAULTS = { mode: C.defaultMode, theme: "auto", versions: { 1: "", 2: "", 3: "", 4: "" }, server: "" };
+  const DEFAULTS = { mode: C.defaultMode, theme: "auto", versions: { 1: "", 2: "", 3: "" }, server: "" };
   function getSettings() {
     const st = S.read("settings", {}) || {};
     const s = { ...DEFAULTS, ...st, versions: { ...DEFAULTS.versions, ...(st.versions || {}) } };
