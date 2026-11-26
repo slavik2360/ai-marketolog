@@ -1,5 +1,5 @@
 // Офлайн-кэш оболочки приложения. Запросы к ядру не кэшируются.
-const CACHE = "mk-v1.0.0";
+const CACHE = "mk-v1.0.1";
 const ASSETS = ["./", "index.html", "style.css", "config.js", "storage.js", "engine.js", "brand.js", "tools.js", "analyzer.js", "ui.js", "app.js", "icon.svg", "manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {

@@ -223,7 +223,7 @@
   // ---------- Превью "как в соцсети" ----------
   function avatar(brand, size = 36) {
     const name = brand?.name || MK.config.name;
-    return h("span", { class: "ava", style: { width: size + "px", height: size + "px", fontSize: size * 0.42 + "px" } }, name.trim()[0]?.toUpperCase() || "J");
+    return h("span", { class: "ava", style: { width: size + "px", height: size + "px", fontSize: size * 0.42 + "px" } }, name.trim()[0]?.toUpperCase() || "M");
   }
   const handle = (b) => (b?.name || "your.brand").toLowerCase().replace(/[«»"']/g, "").replace(/[^a-zа-яё0-9әғқңөұүһі]+/gi, ".").replace(/^\.|\.$/g, "").slice(0, 24) || "brand";
 
