@@ -1,0 +1,16 @@
+name = "jarnama-core"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Сайты, которым разрешено обращаться к серверу (через запятую)
+ALLOWED_ORIGINS = "https://slavik2360.github.io,http://localhost:8080"
+# Порядок режимов: первый - основной, остальные - запасные. Используются только те, у кого задан ключ.
+MODES = "1,2,3,4"
+
+# 15 запросов в минуту с одного IP
+[[unsafe.bindings]]
+name = "RATE_LIMITER"
+type = "ratelimit"
+namespace_id = "1001"
+simple = { limit = 15, period = 60 }
